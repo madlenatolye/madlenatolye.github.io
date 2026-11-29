@@ -10,53 +10,29 @@
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#050916}
 body{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:8px 0;font-family:Arial,sans-serif}
-.card{position:relative;width:min(100vw,640px,calc((100svh - 16px)*2/3));aspect-ratio:2/3;line-height:0;flex:none;box-shadow:0 10px 45px #000}
+.card{position:relative;width:min(100vw,640px,calc((100svh - 16px)*1024/1397));aspect-ratio:1024/1397;line-height:0;flex:none;box-shadow:0 10px 45px #000}
 .card img{display:block;width:100%;height:auto}
 .hit{position:absolute;display:block;border:0;background:transparent;padding:0;margin:0;cursor:pointer;text-decoration:none;z-index:2;-webkit-tap-highlight-color:rgba(255,215,120,.25)}
 .hit:focus-visible{outline:3px solid #fff;outline-offset:-4px}
 /* Telefon ve e-posta satırları */
-.phone{left:5%;top:53.4%;width:90%;height:7.1%}
-.email{left:5%;top:61.0%;width:90%;height:7.0%}
-/* İki ayrı rehbere kaydet düğmesi */
-.android-save{left:4.2%;top:69.0%;width:45.4%;height:7.6%}
-.apple-save{left:50.4%;top:69.0%;width:45.4%;height:7.6%}
+.phone{left:5%;top:58.7%;width:90%;height:7.8%}
+.email{left:5%;top:67.07%;width:90%;height:7.7%}
 /* Alt aksiyonlar */
-.whatsapp{left:6%;top:78.0%;width:28%;height:10.7%}
-.call{left:36%;top:78.0%;width:28%;height:10.7%}
-.share{left:66%;top:78.0%;width:28%;height:10.7%}
-/* Android için kaydetme ipucu */
-.tip{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,440px);z-index:10;padding:14px 16px;border-radius:14px;background:#0b1430;border:1.5px solid #e9c46a;color:#f6ecd0;font-size:15px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.6)}
-.tip b:first-child{display:block;color:#f6dc85;font-size:16px;margin-bottom:2px}
-.tip[hidden]{display:none}
+.whatsapp{left:6%;top:75.81%;width:28%;height:11.74%}
+.call{left:36%;top:75.81%;width:28%;height:11.74%}
+.share{left:66%;top:75.81%;width:28%;height:11.74%}
 </style>
 </head>
 <body>
 <main class="card" aria-label="Başkent Atölye dijital kartvizit">
-<img src="kartvizit.webp" width="1024" height="1536" alt="Başkent Atölye Kurumsal Madlen dijital kartviziti">
+<img src="kartvizit.webp" width="1024" height="1397" alt="Başkent Atölye Kurumsal Madlen dijital kartviziti">
 <a class="hit phone" href="tel:+905471550606" aria-label="0547 155 06 06 numarasını ara"></a>
 <a class="hit email" href="mailto:baskentatolye@gmail.com" aria-label="E-posta gönder"></a>
-<a class="hit android-save save" href="Baskent-Atolye-Kurumsal-Madlen-Egemen.vcf" aria-label="Android rehbere kaydet"></a>
-<a class="hit apple-save save" href="Baskent-Atolye-Kurumsal-Madlen-Egemen.vcf" aria-label="Apple iPhone rehbere kaydet"></a>
 <a class="hit whatsapp" href="https://wa.me/905471550606" target="_blank" rel="noopener" aria-label="WhatsApp ile yaz"></a>
 <a class="hit call" href="tel:+905471550606" aria-label="Şimdi ara"></a>
 <a class="hit share" href="#" id="share" aria-label="Kartviziti paylaş"></a>
 </main>
-<div id="tip" class="tip" role="status" hidden><b>Kişi kartı indirildi</b>Ekranda çıkan <b>“Aç”</b> yazısına dokunun, ardından <b>kaydedilecek yeri</b> seçin. Kişi rehbere eklenir.</div>
 <script>
-// Rehbere kaydet: iPhone kişi kartını doğrudan açar. Android web'den
-// rehber ekranını açtırmaz; dosya iner, kullanıcıya ne yapacağını gösteririz.
-if (/Android/i.test(navigator.userAgent)) {
-  var tip = document.getElementById("tip");
-  document.querySelectorAll(".save").forEach(function (a) {
-    a.addEventListener("click", function () {
-      tip.hidden = false;
-      clearTimeout(tip._t);
-      tip._t = setTimeout(function () { tip.hidden = true; }, 9000);
-    });
-  });
-  tip.addEventListener("click", function () { tip.hidden = true; });
-}
-
 document.getElementById("share").addEventListener("click", async (event) => {
  event.preventDefault();
  const data = {title:"Başkent Atölye - Kurumsal Madlen",text:"Dijital kartvizit",url:location.href};
